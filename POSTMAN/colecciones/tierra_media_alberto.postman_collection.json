@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Tierra Media API REST - Colección Alberto",
+    "description": "Colección propia para probar el API REST de Tierra Media (CRUD + endpoints opcionales)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "region_id",
+      "value": ""
+    },
+    {
+      "key": "hero_id",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "GET Regions",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/regions"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST Region",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/regions",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Region_Alberto\" }"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.environment.set('region_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET Region by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/regions/{{region_id}}"
+      }
+    },
+    {
+      "name": "GET Heroes",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/heroes"
+      }
+    },
+    {
+      "name": "POST Hero",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/heroes",
+        "body": {
+          "mode": "raw",
+          "raw": "{ \"name\": \"Hero_Alberto\", \"race\": \"Humano\", \"rank\": \"Explorador\", \"realm_id\": 1, \"alive\": true }"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.environment.set('hero_id', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET Hero by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/heroes/{{hero_id}}"
+      }
+    },
+    {
+      "name": "GET Artifacts",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/artifacts"
+      }
+    },
+    {
+      "name": "GET Heroes Alive (opcional)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/heroes-alive"
+      }
+    },
+    {
+      "name": "GET Dangerous Creatures (opcional)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/creatures-dangerous?level=8"
+      }
+    },
+    {
+      "name": "GET Top Artifacts (opcional)",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/artifacts-top"
+      }
+    }
+  ]
+}

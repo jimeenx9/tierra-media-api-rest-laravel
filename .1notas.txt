@@ -1,0 +1,36 @@
+php artisan down
+php artisan optimize:clear
+php artisan route:clear
+php artisan config:clear
+php artisan view:clear
+composer dump-autoload
+php artisan up
+
+php artisan serve
+
+
+http://127.0.0.1:8000/api/regions
+http://127.0.0.1:8000/api/regions/1
+http://127.0.0.1:8000/api/regions/1/creatures
+
+http://127.0.0.1:8000/api/realms
+http://127.0.0.1:8000/api/realms/1
+http://127.0.0.1:8000/api/realms/1/heroes
+
+http://127.0.0.1:8000/api/heroes
+http://127.0.0.1:8000/api/heroes/1
+http://127.0.0.1:8000/api/heroes/1/artifacts
+http://127.0.0.1:8000/api/heroes-alive
+
+http://127.0.0.1:8000/api/creatures
+http://127.0.0.1:8000/api/creatures/1
+http://127.0.0.1:8000/api/creatures-dangerous?level=8
+
+http://127.0.0.1:8000/api/artifacts
+http://127.0.0.1:8000/api/artifacts/1
+http://127.0.0.1:8000/api/artifacts/1/heroes
+http://127.0.0.1:8000/api/artifacts-top
+
+http://127.0.0.1:8000/api/artifact-hero
+
+
